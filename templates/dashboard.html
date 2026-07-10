@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>🤖 AI Resume</h2>
+
+        <ul>
+            <li><a href="/dashboard">🏠 Dashboard</a></li>
+            <li><a href="#upload">📄 Upload Resume</a></li>
+            <li><a href="#job">💼 Job Description</a></li>
+            <li><a href="/results">📊 Results</a></li>
+            <li><a href="#">📈 Analytics</a></li>
+            <li><a href="/">🚪 Logout</a></li>
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <h1>AI Resume Dashboard</h1>
+
+        <p class="welcome">
+            Welcome! Upload the Job Description and multiple resumes.
+            Our AI will automatically rank candidates based on their skills.
+        </p>
+
+        <!-- Statistics Cards -->
+        <div class="cards">
+
+            <div class="card">
+                <h2>0</h2>
+                <p>Total Resumes</p>
+            </div>
+
+            <div class="card">
+                <h2>0</h2>
+                <p>Selected</p>
+            </div>
+
+            <div class="card">
+                <h2>0</h2>
+                <p>Rejected</p>
+            </div>
+
+            <div class="card">
+                <h2>0%</h2>
+                <p>Highest Match</p>
+            </div>
+
+        </div>
+
+        <!-- Upload Section -->
+
+        <div class="upload-box" id="upload">
+
+            <h2>📄 Resume Shortlisting</h2>
+
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+
+                <label><strong>Job Description</strong></label>
+
+                <textarea
+                    name="job_description"
+                    rows="8"
+                    placeholder="Paste the complete Job Description here..."
+                    required>
+                </textarea>
+
+                <br><br>
+
+                <label><strong>Select Multiple Resume PDFs</strong></label>
+
+                <input
+                    type="file"
+                    name="resumes"
+                    multiple
+                    accept=".pdf"
+                    required>
+
+                <br><br>
+
+                <button type="submit">
+
+                    🤖 Analyze Resumes
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

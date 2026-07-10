@@ -1,0 +1,242 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="result-container">
+
+    <h1>🤖 AI Resume Shortlisting Results</h1>
+
+    <table class="result-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Rank</th>
+
+                <th>Name</th>
+
+                <th>Email</th>
+
+                <th>Phone</th>
+
+                <th>Skills</th>
+
+                <th>Matched Skills</th>
+
+                <th>Missing Skills</th>
+
+                <th>Match %</th>
+
+                <th>Status</th>
+
+                <th>Suggestion</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for r in results %}
+
+        <tr>
+
+            <td>{{ loop.index }}</td>
+
+            <td>{{ r.name }}</td>
+
+            <td>{{ r.email }}</td>
+
+            <td>{{ r.phone }}</td>
+
+            <td>{{ r.skills }}</td>
+
+            <td>{{ r.matched_skills }}</td>
+
+            <td>{{ r.missing_skills }}</td>
+
+            <td>{{ r.score }}%</td>
+
+            <td>
+
+                {% if r.status=="Selected" %}
+
+                    <span class="selected">🟢 Selected</span>
+
+                {% elif r.status=="Waiting" %}
+
+                    <span class="waiting">🟡 Waiting</span>
+
+                {% else %}
+
+                    <span class="rejected">🔴 Rejected</span>
+
+                {% endif %}
+
+            </td>
+
+            <td>{{ r.suggestion }}</td>
+
+            <td>
+
+                {% if r.status=="Selected" %}
+
+                    <a href="/interview/{{ loop.index }}" class="btn-interview" style="color:white;">
+
+                        🎤 AI Interview 
+
+                    </a>
+
+                {% else %}
+
+                    <a href="/learning" class="btn-learning" style="color:white;">
+
+                        📚 Learning
+                    </a>
+                    
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        <!-- Hidden Learning Section -->
+
+        <tr id="learn{{ loop.index }}" style="display:none;">
+
+            <td colspan="11">
+
+                <h3>Learning Suggestions</h3>
+
+                <ul>
+
+                {% for item in r.learning %}
+
+                    <li>
+
+                        <b>{{ item.skill }}</b>
+
+                        <br>
+
+                        <a href="{{ item.link }}" target="_blank">
+
+                            Watch Tutorial
+
+                        </a>
+
+                    </li>
+
+                {% endfor %}
+
+                </ul>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+function showLearning(id){
+
+    var row=document.getElementById("learn"+id);
+
+    if(row.style.display=="none")
+
+        row.style.display="table-row";
+
+    else
+
+        row.style.display="none";
+
+}
+
+</script>
+
+{% endblock %}
+.selected{
+
+color:#00ff99;
+
+font-weight:bold;
+
+}
+
+.waiting{
+
+color:#ffd700;
+
+font-weight:bold;
+
+}
+
+.rejected{
+
+color:#ff4d4d;
+
+font-weight:bold;
+
+}
+
+.btn-interview{
+
+padding:10px 20px;
+
+background:#00cc66;
+
+color:white;
+
+border-radius:8px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+.btn-learning{
+
+padding:10px 20px;
+
+background:#ff9800;
+
+border:none;
+
+color:white;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+.btn-learning:hover{
+
+background:#ff5722;
+
+}
+
+.result-table ul{
+
+text-align:left;
+
+margin-left:30px;
+
+}
+
+.result-table li{
+
+margin:10px 0;
+
+}

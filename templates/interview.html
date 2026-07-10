@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container" style="padding:40px;">
+
+<h1>🎤 AI Interview</h1>
+
+<p>Candidate ID: {{ candidate_id }}</p>
+
+<ol>
+{% for q in questions %}
+<li>{{ q }}</li>
+<br>
+<textarea rows="3" cols="80"></textarea>
+<br><br>
+{% endfor %}
+</ol>
+
+<button>Submit Interview</button>
+
+</div>
+
+{% endblock %}
